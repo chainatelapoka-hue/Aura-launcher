@@ -29,9 +29,11 @@ jobs:
       - name: Install Android SDK packages
         # The GitHub Ubuntu image already ships the Android SDK (ANDROID_HOME).
         run: |
+          SDKM=$(find "$ANDROID_HOME/cmdline-tools" -path "*bin/sdkmanager" | head -n1)
+          echo "Using $SDKM"
           set +o pipefail
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" --install "platforms;android-36" "build-tools;36.0.0"
 
       - name: Set up Gradle 9.3.1
         uses: gradle/actions/setup-gradle@v4
