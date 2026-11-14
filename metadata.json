@@ -1,0 +1,6 @@
+{
+  "name": "Aura Launcher",
+  "description": "A sleek, customizable Android Home Launcher with live app discovery, instant search, smart dock, and adaptive wallpapers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
