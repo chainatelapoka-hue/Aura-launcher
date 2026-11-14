@@ -16,7 +16,7 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material.icons.rounded.Dock
+import androidx.compose.material.icons.rounded.ViewCarousel
 import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -97,7 +97,7 @@ fun AppActionSheet(
       )
 
       AppActionRow(
-        icon = Icons.Rounded.Dock,
+        icon = Icons.Rounded.ViewCarousel,
         label =
           stringResource(
             if (isPinnedToDock) R.string.unpin_from_dock else R.string.pin_to_dock
