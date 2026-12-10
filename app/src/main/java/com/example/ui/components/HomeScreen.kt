@@ -299,6 +299,47 @@ fun HomeScreen(
           }
         }
 
+        // Recently used apps row (up to 4, hidden apps excluded)
+        val recentApps =
+          remember(uiState.allApps, prefs.recentPackages, prefs.hiddenPackages) {
+            val byPackage = uiState.allApps.associateBy { it.packageName }
+            prefs.recentPackages
+              .asSequence()
+              .filterNot { it in prefs.hiddenPackages }
+              .mapNotNull { byPackage[it] }
+              .take(4)
+              .toList()
+          }
+        if (recentApps.isNotEmpty()) {
+          Spacer(modifier = Modifier.height(8.dp))
+          Text(
+            text = stringResource(R.string.recent_apps),
+            style = MaterialTheme.typography.labelMedium,
+            color = TextSecondaryOnWallpaper,
+            modifier = Modifier.fillMaxWidth().padding(start = 4.dp, bottom = 4.dp),
+          )
+          Row(
+            modifier = Modifier.fillMaxWidth().testTag("home_recent_row"),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            recentApps.forEach { app ->
+              AppGridTile(
+                app = app,
+                iconShape = prefs.iconShape,
+                showLabel = true,
+                iconSize = 44.dp,
+                onClick = { onLaunchApp(app) },
+                onLongClick = { onAppLongPress(app) },
+                modifier = Modifier.weight(1f),
+                testTagPrefix = "recent_app",
+              )
+            }
+          }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
         // Universal Quick Search Pill
         Surface(
           onClick = { onOpenDrawer(true) },
